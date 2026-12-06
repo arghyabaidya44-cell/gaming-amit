@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b36">
+<title>GAMING AMIT | Product Store</title>
+<style>
+:root{--green:#075b36;--green2:#0b7848;--gold:#f3c542;--ink:#18352a;--muted:#66766e;--paper:#f5f8f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(115deg,#06452b,#0b7848);color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:clamp(22px,4vw,32px);letter-spacing:1px}.brand span{color:var(--gold)}
+nav{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{color:#fff;text-decoration:none;background:#ffffff20;border:1px solid #ffffff50;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+.hero{padding:54px 5%;background:linear-gradient(120deg,#e7f3e9,#fff8df);text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;color:var(--green)}.hero p{font-size:17px;color:#50675b;margin:0 auto 22px;max-width:650px;line-height:1.7}
+.primary{background:var(--green);color:#fff;border:0;padding:13px 22px;border-radius:9px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.wrap{max-width:1180px;margin:auto;padding:32px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.section-head h2{margin:0;color:var(--green);font-size:27px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input{padding:11px 13px;border:1px solid #ccd9d0;border-radius:9px;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.product{background:#fff;border:1px solid #e0e9e2;border-radius:15px;padding:18px;box-shadow:0 5px 18px #173d2910;display:flex;flex-direction:column;min-height:190px}.product .tag{font-size:11px;color:var(--green2);font-weight:800;background:#e8f5eb;border-radius:20px;padding:5px 9px;align-self:flex-start}.product h3{font-size:17px;line-height:1.4;margin:14px 0 8px}.price{font-size:23px;font-weight:900;color:var(--green);margin-top:auto}.unit{font-size:12px;color:var(--muted);margin:5px 0 12px}.product button{border:0;background:var(--green);color:#fff;padding:10px;border-radius:8px;font-weight:700;cursor:pointer}
+.totalbar{margin-top:24px;background:var(--green);color:#fff;border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.totalbar strong{font-size:clamp(24px,4vw,34px);color:var(--gold)}
+.contact{background:#e9f3eb;border-radius:16px;padding:24px;text-align:center;margin-top:30px}.contact h2{color:var(--green);margin-top:0}
+footer{text-align:center;padding:22px;color:#dcece1;background:#073e27;margin-top:35px}
+.modal{display:none;position:fixed;inset:0;background:#071d13aa;z-index:5;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.panel{background:#fff;border-radius:16px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto}.panel h2{margin-top:0;color:var(--green)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:700;font-size:14px}.field input,.field select{padding:11px;border:1px solid #cbd8ce;border-radius:8px;width:100%}.admin-list{border-collapse:collapse;width:100%;font-size:13px}.admin-list td,.admin-list th{border-bottom:1px solid #e2e9e3;padding:9px;text-align:left}.smallbtn{border:0;border-radius:6px;padding:7px 9px;cursor:pointer;margin:2px}.edit{background:#e5f1e7}.del{background:#ffe7e4}.muted{color:var(--muted);font-size:13px;line-height:1.6}.close{float:right;border:0;background:#edf2ee;border-radius:8px;padding:8px 12px;cursor:pointer}
+@media(max-width:600px){header{align-items:flex-start}.hero{padding:40px 5%}.tools input{min-width:0;width:100%}.tools{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GAMING <span>AMIT</span></div>
+  <nav><a href="#products">Products & Price</a><a href="#contact">WhatsApp Contact</a><button class="btn" onclick="openAdmin()">Admin Panel</button></nav>
+</header>
+<section class="hero">
+  <h1>Welcome to GAMING AMIT</h1>
+  <p>আপনার পছন্দের Excellent Products এক জায়গায়। পণ্যের তালিকা ও দাম দেখুন, তারপর WhatsApp-এ অর্ডার পাঠান।</p>
+  <a class="primary" href="#products">পণ্য দেখুন</a>
+</section>
+<main class="wrap">
+  <div class="section-head" id="products">
+    <h2>Product & Price List</h2>
+    <div class="tools"><input id="search" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." oninput="renderProducts()"></div>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <div class="totalbar"><div><b>প্যাকেজের মোট মূল্য</b><div class="muted" style="color:#d9e9df">ছবিতে দেওয়া ১৮টি পণ্যের মোট</div></div><strong id="packageTotal">৳ 9,545</strong></div>
+  <section class="contact" id="contact">
+    <h2>অর্ডার করতে যোগাযোগ করুন</h2>
+    <p>পণ্য নির্বাচন করে WhatsApp-এ অর্ডার পাঠান অথবা সরাসরি যোগাযোগ করুন।</p>
+    <a class="primary" id="contactLink" href="#" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
+    <p class="muted" id="contactNumber">WhatsApp নম্বর Admin Panel থেকে সেট করুন</p>
+  </section>
+</main>
+<footer>© <span id="year"></span> GAMING AMIT. All rights reserved.</footer>
+
+<div class="modal" id="adminModal">
+ <div class="panel">
+  <button class="close" onclick="closeAdmin()">বন্ধ করুন ✕</button>
+  <h2>Admin Panel</h2>
+  <div id="loginArea">
+   <p class="muted">অ্যাডমিন প্যানেল খুলতে PIN দিন। ডিফল্ট PIN: <b>1234</b> (প্রথমবার লগইন করে পরিবর্তন করুন)।</p>
+   <div class="field"><label>Admin PIN</label><input id="pinInput" type="password" inputmode="numeric" placeholder="PIN"></div>
+   <button class="primary" onclick="login()">Login</button><p id="loginError" style="color:#b42318"></p>
+  </div>
+  <div id="adminArea" style="display:none">
+   <h3>WhatsApp Contact</h3>
+   <div class="field"><label>WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)</label><input id="waInput" placeholder="8801XXXXXXXXX"></div>
+   <button class="primary" onclick="saveSettings()">নম্বর Save করুন</button>
+   <hr style="border:0;border-top:1px solid #e2e9e3;margin:22px 0">
+   <h3>পণ্য যোগ / সম্পাদনা</h3>
+   <input type="hidden" id="editId">
+   <div class="field"><label>পণ্যের নাম</label><input id="pName" placeholder="Product name"></div>
+   <div class="field"><label>দাম (টাকা)</label><input id="pPrice" type="number" min="0" placeholder="Price"></div>
+   <div class="field"><label>পরিমাণ / Unit</label><input id="pUnit" placeholder="যেমন: 1 Box"></div>
+   <button class="primary" onclick="saveProduct()">পণ্য Save করুন</button>
+   <button class="smallbtn edit" onclick="clearForm()">নতুন পণ্য</button>
+   <h3 style="margin-top:24px">বর্তমান পণ্যসমূহ</h3>
+   <div style="overflow:auto"><table class="admin-list"><thead><tr><th>পণ্য</th><th>দাম</th><th>কাজ</th></tr></thead><tbody id="adminProducts"></tbody></table></div>
+   <hr style="border:0;border-top:1px solid #e2e9e3;margin:22px 0">
+   <h3>PIN পরিবর্তন</h3>
+   <div class="field"><label>নতুন PIN</label><input id="newPin" type="password" inputmode="numeric" placeholder="নতুন PIN"></div>
+   <button class="smallbtn edit" onclick="changePin()">PIN পরিবর্তন করুন</button>
+   <p class="muted">নোট: এই ডেমো Admin Panel-এর তথ্য এই ব্রাউজারের Local Storage-এ থাকে। এটি অনলাইন সার্ভারভিত্তিক সুরক্ষিত অ্যাডমিন সিস্টেম নয়।</p>
+  </div>
+ </div>
+</div>
+<script>
+const initialProducts = [
+["Excellent Tulsi Juice",500,"1 Box"],["Excellent Tulsi Tea",400,"1 Box"],
+["Excellent Power Source King",1050,"1 Box"],["Excellent Triphala Powder Premium",550,"1 Box"],
+["Excellent Protein Plus",850,"1 Pcs"],["Excellent Baby Life",850,"1 Pcs"],
+["Excellent Female Care Plus",850,"1 Pcs"],["Excellent Neem Body Lotion",375,"1 Tube"],
+["Excellent Aloevera Body Lotion",375,"1 Tube"],["Excellent Neem Oil",550,"2 Bottle"],
+["Excellent Neem Aloe/Mushroom Toothpaste",550,"2 Pack"],["Excellent Neem Aloe Tulsi/Cucumber Face Wash",275,"1 Tube"],
+["Excellent Orange/Turmeric Face Wash",275,"1 Tube"],["Excellent Vegetable Fairness/Turmeric Sandal Skin Cream",325,"1 Pack"],
+["Excellent Spotless Skin Cream",325,"1 Pack"],["Excellent Soap (any 5 pcs)",875,"5 Pcs"],
+["Excellent Aloevera Gel",250,"1 Tube"],["Excellent Shower Gel",320,"1 Pcs"]
+];
+const money=n=>"৳ "+Number(n).toLocaleString("en-IN");
+let products=JSON.parse(localStorage.getItem("ga_products")||"null")||initialProducts.map((p,i)=>({id:i+1,name:p[0],price:p[1],unit:p[2]}));
+let wa=localStorage.getItem("ga_wa")||"8801959563223", pin=localStorage.getItem("ga_pin")||"1234";
+function persist(){localStorage.setItem("ga_products",JSON.stringify(products))}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>p.name.toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product"><span class="tag">${esc(p.unit)}</span><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div><div class="unit">প্রতি ${esc(p.unit)}</div><button onclick="orderProduct(${p.id})">WhatsApp-এ অর্ডার</button></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function orderProduct(id){
+ const p=products.find(x=>x.id===id); if(!p)return;
+ const msg=`আসসালামু আলাইকুম, আমি ${p.name} অর্ডার করতে চাই। দাম: ${p.price} টাকা।`;
+ if(!wa){alert("Admin Panel থেকে আগে WhatsApp নম্বর সেট করুন।");openAdmin();return}
+ window.open(`https://wa.me/${wa.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function updateContact(){
+ const link=document.getElementById("contactLink"), number=document.getElementById("contactNumber");
+ if(wa){link.href=`https://wa.me/${wa.replace(/\D/g,"")}`;number.textContent="WhatsApp: "+wa}
+ else{link.href="#";number.textContent="WhatsApp নম্বর Admin Panel থেকে সেট করুন"}
+}
+function openAdmin(){document.getElementById("adminModal").classList.add("show")}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
+function login(){
+ if(document.getElementById("pinInput").value===pin){
+ document.getElementById("loginArea").style.display="none";document.getElementById("adminArea").style.display="block";
+ document.getElementById("waInput").value=wa;renderAdmin();
+ }else document.getElementById("loginError").textContent="ভুল PIN। আবার চেষ্টা করুন।";
+}
+function saveSettings(){wa=document.getElementById("waInput").value.trim();localStorage.setItem("ga_wa",wa);updateContact();alert("WhatsApp নম্বর Save হয়েছে।")}
+function renderAdmin(){
+ document.getElementById("adminProducts").innerHTML=products.map(p=>`<tr><td>${esc(p.name)}<br><small>${esc(p.unit)}</small></td><td>${money(p.price)}</td><td><button class="smallbtn edit" onclick="editProduct(${p.id})">Edit</button><button class="smallbtn del" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join("");
+}
+function saveProduct(){
+ const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),unit=document.getElementById("pUnit").value.trim()||"1 Pcs",id=Number(document.getElementById("editId").value);
+ if(!name||document.getElementById("pPrice").value===""||price<0){alert("পণ্যের নাম ও সঠিক দাম দিন।");return}
+ if(id){const p=products.find(x=>x.id===id);if(p)Object.assign(p,{name,price,unit})}
+ else products.push({id:Date.now(),name,price,unit});
+ persist();renderProducts();renderAdmin();clearForm();
+}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pPrice").value=p.price;document.getElementById("pUnit").value=p.unit;document.getElementById("pName").focus()}
+function deleteProduct(id){if(confirm("এই পণ্যটি মুছে ফেলবেন?")){products=products.filter(p=>p.id!==id);persist();renderProducts();renderAdmin()}}
+function clearForm(){["editId","pName","pPrice","pUnit"].forEach(id=>document.getElementById(id).value="")}
+function changePin(){const v=document.getElementById("newPin").value.trim();if(v.length<4){alert("কমপক্ষে ৪ অক্ষরের PIN দিন।");return}pin=v;localStorage.setItem("ga_pin",pin);document.getElementById("newPin").value="";alert("PIN পরিবর্তন হয়েছে।")}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();updateContact();
+</script>
+</body>
+</html>
