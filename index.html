@@ -20,6 +20,22 @@ nav{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{color:#fff;text-decoration:n
 footer{text-align:center;padding:22px;color:#dcece1;background:#073e27;margin-top:35px}
 .modal{display:none;position:fixed;inset:0;background:#071d13aa;z-index:5;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.panel{background:#fff;border-radius:16px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto}.panel h2{margin-top:0;color:var(--green)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:700;font-size:14px}.field input,.field select{padding:11px;border:1px solid #cbd8ce;border-radius:8px;width:100%}.admin-list{border-collapse:collapse;width:100%;font-size:13px}.admin-list td,.admin-list th{border-bottom:1px solid #e2e9e3;padding:9px;text-align:left}.smallbtn{border:0;border-radius:6px;padding:7px 9px;cursor:pointer;margin:2px}.edit{background:#e5f1e7}.del{background:#ffe7e4}.muted{color:var(--muted);font-size:13px;line-height:1.6}.close{float:right;border:0;background:#edf2ee;border-radius:8px;padding:8px 12px;cursor:pointer}
 @media(max-width:600px){header{align-items:flex-start}.hero{padding:40px 5%}.tools input{min-width:0;width:100%}.tools{width:100%}}
+
+/* GAMING AMIT premium gold + gaming homepage theme */
+body{background:#080808 url("gold-background.png") center center/cover fixed;color:#f7f1df}
+body:before{content:"";position:fixed;inset:0;background:#080808b8;z-index:-1}
+header{background:linear-gradient(115deg,#080808ee,#2a1b05ee);border-bottom:1px solid #d6a82b}
+.hero{min-height:390px;padding:70px 5%;background:linear-gradient(90deg,#050505d9 0%,#0505059c 50%,#05050535 100%),url("gaming-home.png") center/cover no-repeat;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-bottom:1px solid #d6a82b88}
+.hero h1{color:#ffd45b;text-shadow:0 3px 18px #000}.hero p{color:#fff;text-shadow:0 2px 8px #000}
+.primary,.product button{background:linear-gradient(135deg,#f8d66a,#b77b12);color:#171007;border:1px solid #ffe7a0}
+.section-head h2,.contact h2{color:#ffda75}
+.product,.contact,.panel{background:#17130def;border:1px solid #b9892e;color:#fff}
+.product h3{color:#fff}.product .tag{background:#e8bd4b;color:#171007}.price{color:#ffd45b}.unit,.muted{color:#c8c0a9}
+.tools input,.field input,.field select{background:#111;color:#fff;border-color:#c99b32}
+.totalbar{background:#211704;border:1px solid #c99b32}footer{background:#080808ef;border-top:1px solid #c99b32;color:#e8d7a6}
+.panel h2{color:#ffda75}
+@media(max-width:600px){.hero{padding:45px 5%;min-height:330px;background-position:58% center}}
+
 </style>
 </head>
 <body>
@@ -38,7 +54,7 @@ footer{text-align:center;padding:22px;color:#dcece1;background:#073e27;margin-to
     <div class="tools"><input id="search" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." oninput="renderProducts()"></div>
   </div>
   <div class="grid" id="productGrid"></div>
-  <div class="totalbar"><div><b>প্যাকেজের মোট মূল্য</b><div class="muted" style="color:#d9e9df">ছবিতে দেওয়া ১৮টি পণ্যের মোট</div></div><strong id="packageTotal">৳ 9,545</strong></div>
+  <div class="totalbar"><div><b>সব প্রোডাক্ট একসাথে নিলে বিশেষ ছাড় পাওয়া যাবে</b><div class="muted" style="color:#d9e9df">বিশ্বাসের সাথে কেনাকাটা করুন</div></div></div>
   <section class="contact" id="contact">
     <h2>অর্ডার করতে যোগাযোগ করুন</h2>
     <p>পণ্য নির্বাচন করে WhatsApp-এ অর্ডার পাঠান অথবা সরাসরি যোগাযোগ করুন।</p>
